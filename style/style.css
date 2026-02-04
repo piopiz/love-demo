@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Irish+Grover&display=swap');
+
+/* css */
+:root{
+    --c1: #b4523a;
+    --c2: #f23333;
+    --c3: #fc7945;
+}
+body{
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    background: linear-gradient(
+            90deg,
+            var(--c1) 0%,
+            var(--c2) calc(45% + 3vw),
+            var(--c3) 100%
+    );
+    background-size: 200% 100%;
+    background-position: center;
+    transition: background 300ms ease, background-position 300ms ease;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.04), transparent 20%);
+    mix-blend-mode: overlay;
+}
+@media (max-width: 900px){
+    body{
+        background: linear-gradient(
+                135deg,
+                var(--c1) 0%,
+                var(--c2) calc(55% + 2vw),
+                var(--c3) 100%
+        );
+        background-size: cover;
+        background-attachment: scroll;
+    }
+}
+
+@media (max-width: 480px){
+    body{
+        background: linear-gradient(
+                180deg,
+                var(--c1) 0%,
+                var(--c2) calc(60% + 4vw),
+                var(--c3) 100%
+        );
+    }
+}
+
+.title-main{
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    text-align: center;
+    font-size: 5rem;
+    line-height: 1.05;
+    margin: 0;
+    padding: 0;
+}
+.sub-title-main{
+    font-family: "Alex Brush", cursive;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    text-align: center;
+    font-size: 2.5rem;
+    opacity: 0.95;
+    margin-top: 2vh;
+    padding: 0;
+    margin-bottom: 15vh;
+}
+
+.page-main {
+    width: min(880px, 96%);
+    max-width: 880px;
+    background: transparent;
+    text-align: center;
+    padding: 28px 20px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    gap: 12px;
+}
+
+.main-pytanka {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.main-pytanka-pytanie {
+    width: 100%;
+    max-width: 760px;
+    font-size: 2rem;
+    text-align: center;
+    font-family: "Irish Grover", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: #f8f8ff;
+}
+
+.main-pytanka-input {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px;
+}
+
+.input-odpowiedz {
+    flex: 1 1 32px;
+    padding: 10px 12px;
+    border-radius: 15px;
+    border: none;
+    font-size: 1rem;
+    width: 50% !important;
+    max-width: 50% !important;
+    box-sizing: border-box;
+}
+.main-pytanka-blad{
+    color: white;
+    font-size: 1.5rem;
+    background-color: #892d2d;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+
+.input-submit {background-image: linear-gradient(to right, #e53935 0%, #e35d5b  51%, #e53935  100%)}
+.input-submit {
+    margin: 10px;
+    padding: 15px 45px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+    box-shadow: 0 0 20px #5C5C5C;
+    display: block;
+    border-radius: 20px;
+    border: none;
+    width: 10rem;
+    height: 3rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.input-submit:hover {
+    background-position: right center;
+    color: #fff;
+    text-decoration: none;
+}
+
+
+
+@media (min-width: 700px) {
+    .main-pytanka-input {
+        flex-direction: column !important;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .page-main {
+        padding: 18px 12px;
+    }
+    .input-odpowiedz {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gentleGlow {
+    0%, 100% {
+        text-shadow: 0 0 6px rgba(255,255,255,0.06);
+        filter: brightness(1);
+    }
+    50% {
+        text-shadow: 0 0 16px rgba(255,255,255,0.12);
+        filter: brightness(1.03);
+    }
+}
+
+@keyframes microLetter {
+    0%,100% { letter-spacing: 0.02em; }
+    50% { letter-spacing: 0.04em; }
+}
+
+.title-main{
+    animation:
+            fadeUp 700ms cubic-bezier(.2,.9,.3,1) both,
+            gentleGlow 4.5s ease-in-out 800ms infinite,
+            microLetter 6s ease-in-out 1.2s infinite;
+    will-change: transform, opacity, text-shadow, filter;
+}
+
+.sub-title-main {
+    animation:
+            fadeUp 700ms cubic-bezier(.2,.9,.3,1) both,
+            gentleGlow 5.5s ease-in-out 1s infinite;
+    will-change: transform, opacity, text-shadow, filter;
+    opacity: 0.95;
+}
+.main-pytanka {
+    animation:
+            fadeUp 700ms cubic-bezier(.2,.9,.3,1) both,
+            gentleGlow 5.5s ease-in-out 1s infinite;
+    will-change: transform, opacity, text-shadow, filter;
+    opacity: 0.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .title-main,
+    .sub-title-main {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+

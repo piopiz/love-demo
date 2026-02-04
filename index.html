@@ -1,0 +1,112 @@
+<html>
+    <head>
+        <title>❤️ Walentynka ❤️</title>
+        <link rel="icon" href="img/favicon.png">
+        <link rel="stylesheet" href="style/style.css">
+        <meta name="theme-color" content="#ffffff">
+        <script src="title.js"></script>
+        <script src="pytania.js"></script>
+    </head>
+    <body>
+    <div class="hearts-bg" aria-hidden="true">
+        <span style="--x:2;  --s:18px; --dur:18s; --drift:30px; --delay:-2s"></span>
+        <span style="--x:6;  --s:20px; --dur:22s; --drift:-40px; --delay:-6s"></span>
+        <span style="--x:10; --s:16px; --dur:20s; --drift:50px; --delay:-4s"></span>
+        <span style="--x:14; --s:22px; --dur:24s; --drift:-25px; --delay:-8s"></span>
+        <span style="--x:18; --s:18px; --dur:19s; --drift:35px; --delay:-3s"></span>
+        <span style="--x:22; --s:24px; --dur:26s; --drift:-45px; --delay:-10s"></span>
+        <span style="--x:26; --s:17px; --dur:21s; --drift:28px; --delay:-1s"></span>
+        <span style="--x:30; --s:19px; --dur:23s; --drift:-32px; --delay:-5s"></span>
+        <span style="--x:34; --s:21px; --dur:25s; --drift:40px; --delay:-7s"></span>
+        <span style="--x:38; --s:15px; --dur:18s; --drift:-20px; --delay:-2s"></span>
+        <span style="--x:42; --s:20px; --dur:22s; --drift:36px; --delay:-9s"></span>
+        <span style="--x:46; --s:18px; --dur:24s; --drift:-30px; --delay:-6s"></span>
+        <span style="--x:50; --s:23px; --dur:27s; --drift:45px; --delay:-11s"></span>
+        <span style="--x:54; --s:16px; --dur:20s; --drift:-18px; --delay:-4s"></span>
+        <span style="--x:58; --s:19px; --dur:21s; --drift:33px; --delay:-3s"></span>
+        <span style="--x:62; --s:22px; --dur:26s; --drift:-38px; --delay:-8s"></span>
+        <span style="--x:66; --s:17px; --dur:19s; --drift:26px; --delay:-2s"></span>
+        <span style="--x:70; --s:20px; --dur:23s; --drift:-34px; --delay:-7s"></span>
+        <span style="--x:74; --s:24px; --dur:25s; --drift:42px; --delay:-10s"></span>
+        <span style="--x:78; --s:18px; --dur:21s; --drift:-22px; --delay:-5s"></span>
+        <span style="--x:82; --s:21px; --dur:24s; --drift:37px; --delay:-9s"></span>
+        <span style="--x:86; --s:16px; --dur:20s; --drift:-16px; --delay:-1s"></span>
+        <span style="--x:90; --s:19px; --dur:22s; --drift:30px; --delay:-6s"></span>
+        <span style="--x:94; --s:25px; --dur:28s; --drift:-50px; --delay:-12s"></span>
+        <span style="--x:98; --s:17px; --dur:19s; --drift:20px; --delay:-3s"></span>
+        <span style="--x:12; --s:20px; --dur:21s; --drift:-28px; --delay:-5s"></span>
+        <span style="--x:28; --s:22px; --dur:23s; --drift:34px; --delay:-7s"></span>
+        <span style="--x:44; --s:18px; --dur:20s; --drift:-24px; --delay:-2s"></span>
+        <span style="--x:60; --s:23px; --dur:26s; --drift:41px; --delay:-9s"></span>
+        <span style="--x:76; --s:21px; --dur:24s; --drift:-36px; --delay:-8s"></span>
+    </div>
+
+    <style>
+        .hearts-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .hearts-bg span {
+            position: absolute;
+            top: -12vh;
+            left: calc(var(--x, 50) * 1%);
+            width: var(--s, 18px);
+            height: var(--s, 18px);
+            background-image: url('img/favicon.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0;
+            transform: translateY(0) rotate(0deg);
+            will-change: transform, opacity;
+            animation-name: fall;
+            animation-duration: var(--dur, 22s);
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-delay: var(--delay, 0s);
+            animation-fill-mode: both;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-8vh) translateX(0) rotate(0deg);
+                opacity: 0.3;
+            }
+            10% {
+                opacity: 0.95;
+            }
+            50% {
+                transform: translateY(50vh) translateX(calc(var(--drift) / 2)) rotate(180deg);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(115vh) translateX(calc(var(--drift))) rotate(360deg);
+                opacity: 0.9;
+            }
+        }
+        .page-main { position: relative; z-index: 2; }
+        @media (max-width: 480px) {
+            .hearts-bg span { width: calc(var(--s, 18px) * 0.8); height: calc(var(--s, 18px) * 0.8); }
+        }
+    </style>
+
+
+       <div class="page-main">
+           <div class="title-main">Walentynka</div>
+           <div class="sub-title-main">Potwierdź że jesteś moim misiaczkiem... <br>Nie mogę tak byle komu jej wręczyć</div>
+           <div class="main-pytanka">
+               <div class="main-pytanka-pytanie"></div>
+               <div class="main-pytanka-blad"></div>
+               <div class="main-pytanka-input">
+                   <input type="text" class="input-odpowiedz">
+                   <input type="submit" class="input-submit" value="OKEJ">
+               </div>
+           </div>
+       </div>
+    </body>
+</html>
